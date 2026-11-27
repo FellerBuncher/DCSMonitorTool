@@ -1,0 +1,57 @@
+TITLE:
+[Release] DCS Monitor Tool - place MFD / TEDAC / display exports visually (+ config and Windows monitor backups)
+
+-------------------------------------------------------------------------------
+POST:
+
+Hi all,
+
+Getting MFDs, the TEDAC or an ABRIS onto a second screen means editing a MonitorSetup .lua, adding up resolutions and nudging coordinates until the export finally sits inside the frame. I got tired of that, so I built a tool for it, and I'm sharing it here: DCS Monitor Tool.
+
+It is first of all an export tool: you place your exported displays visually. On top of that it backs up your configs and your Windows monitor settings, and it helps you when you replace a monitor.
+
+[screenshot: 01_config_editor_apache.png]
+
+Display exports
+
+- Your monitors to scale - drawn as they are arranged in Windows, with the main view and every export as a box that looks like the real display (MFDs, TEDAC, ABRIS, RWR, radar...).
+- Drag, resize or type exact pixels - arrow keys for 1 px nudges, copy the position of one export to another with one click.
+- Show on real monitors - the export boxes appear on your actual screens at exactly the pixels DCS will use, so you can fit them perfectly inside Cougar MFD frames.
+- A layout per aircraft - tick which displays each aircraft exports: Apache with TEDAC, Hornet with three MFDs, Tomcat with TID/DDD, and a Default for the rest. Written as reconfigure_for_unit, so one config covers all your aircraft.
+- Knows the export names - a built-in list of native export names per module, and a one-click scan that reads every exportable screen from the aircraft (and mods) installed on your PC.
+- Writes a config that works - "Activate in DCS" sets the config and the right total resolution in options.lua, and the tool warns about the usual traps: two configs with the same name (the classic "DCS asks to restart and goes back to 1 screen"), exports that don't belong to an aircraft, monitors left of/above the main screen (one-click displays table), exports covering the main view.
+
+[screenshot: 02_config_editor_f14.png]
+
+Backups
+
+- Your DCS configs - options.lua and every MonitorSetup file (install folder and Saved Games) in one zip; restore puts each file back where it came from.
+- Your Windows monitor settings - where your screens sit in Display Settings, restored with the 15-second "Keep / Revert" safety net.
+
+[screenshot: 05_create_backup.png]
+
+Replacing a monitor
+
+The Monitor Swap tab walks you through it: back up first, swap, restore the Windows arrangement, and "Migrate to new monitor layout" moves every export to the same spot on the new layout. What used to cost me an evening now takes a few minutes.
+
+[screenshot: 07_monitor_swap.png]
+
+Download
+[link to the User Files page]
+
+It is a single .exe: no installer, no Python, no internet connection. A full user guide is in the zip.
+
+About the virus scanner
+The tool is a Python program packed into one .exe, and some virus scanners flag those as a false positive. If yours does, restore it from quarantine and add it to the exclusions. Windows SmartScreen may show "Windows protected your PC" the first time: "More info" -> "Run anyway".
+
+Tips
+- Close DCS before activating or restoring a config.
+- Run DCS with Full Screen off for multi-monitor setups.
+- Keep your own configs in Saved Games\DCS\Config\MonitorSetup: they survive updates and need no admin rights.
+
+Credits
+Big thanks to jonsky7 for the multi-monitor MFCD export guide on this forum: the built-in export list started from it. Developer documentation (like Heatblur's F-4E manual) and the modules' own scripts filled in the rest.
+
+Feedback, bug reports and missing exports for your favourite module are very welcome in this thread. If you post a problem, please attach your MonitorSetup .lua and say which monitors you have and how they are arranged in Windows.
+
+Happy flying!

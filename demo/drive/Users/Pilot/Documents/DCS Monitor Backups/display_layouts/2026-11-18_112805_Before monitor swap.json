@@ -1,0 +1,49 @@
+{
+  "type": "windows_display_layout",
+  "created": "2026-11-12T20:15:00",
+  "note": "Before monitor swap",
+  "displays": [
+    {
+      "device": "\\\\.\\DISPLAY1",
+      "adapter": "NVIDIA GeForce RTX 4080",
+      "monitor": "LG 27GP850",
+      "monitor_id": "\\\\?\\DISPLAY#GSM5BEE#1",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 1440,
+      "frequency": 165,
+      "bpp": 32,
+      "orientation": 0,
+      "primary": true
+    },
+    {
+      "device": "\\\\.\\DISPLAY2",
+      "adapter": "NVIDIA GeForce RTX 4080",
+      "monitor": "Cougar MFD screen L",
+      "monitor_id": "\\\\?\\DISPLAY#LIL0808#2",
+      "x": 2560,
+      "y": 672,
+      "width": 1024,
+      "height": 768,
+      "frequency": 60,
+      "bpp": 32,
+      "orientation": 0,
+      "primary": false
+    },
+    {
+      "device": "\\\\.\\DISPLAY3",
+      "adapter": "NVIDIA GeForce RTX 4080",
+      "monitor": "Cougar MFD screen R",
+      "monitor_id": "\\\\?\\DISPLAY#LIL0808#3",
+      "x": 3584,
+      "y": 672,
+      "width": 1024,
+      "height": 768,
+      "frequency": 60,
+      "bpp": 32,
+      "orientation": 0,
+      "primary": false
+    }
+  ]
+}

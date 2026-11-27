@@ -1,0 +1,78 @@
+DCS Monitor Tool - place your MFD, TEDAC and other display exports visually
+==========================================================================
+
+DCS Monitor Tool is a tool for display exports. Put your MFDs, TEDAC, ABRIS, Shkval, TID, RWR and other exportable screens on your extra monitors by dragging boxes instead of typing coordinates in a MonitorSetup .lua. It also backs up your configs, saves your Windows monitor settings, and helps you through a monitor replacement.
+
+One single .exe, nothing to install, no Python needed. It does not connect to the internet.
+
+
+EXPORTS - THE MAIN JOB
+
+- See your setup to scale
+  Your monitors are drawn as they are arranged in Windows, with the DCS main view and every export as a box that looks like the real display (A-10C style MFDs, TEDAC camera, ABRIS map, RWR scope, radar, HSI...).
+
+- Drag, resize, or type exact pixels
+  Move and size the boxes with the mouse, nudge them with the arrow keys, or enter X, Y, width and height. Boxes on the same spot move together; copy the position of one export to another with one click.
+
+- Place exports directly on your real monitors
+  "Show on real monitors" puts every export as a live box on your actual screens, at exactly the pixels DCS will use. Drag them until they sit perfectly inside your Thrustmaster Cougar MFD frames or small screens.
+
+- A layout per aircraft
+  Tick which displays each aircraft exports and where: Apache with TEDAC, Hornet with three MFDs, Tomcat with TID and DDD, Ka-50 with Shkval and ABRIS, and a Default for everything else. The tool writes it as reconfigure_for_unit, so one config works for all your aircraft.
+
+- Knows the export names
+  Built-in list of the native export names per aircraft, grouped by module, with alternative names where they exist. Aircraft that have no exportable screens are marked as such.
+
+- Reads the exports from your own DCS install
+  One click scans the scripts of every aircraft you have installed, mods included, and adds every exportable screen it finds to the lists.
+
+- Writes a working config
+  Saves the MonitorSetup .lua, and "Activate in DCS" puts it and the correct total resolution into options.lua. It warns about the classic mistakes: two configs with the same name (DCS then drops back to 1 screen after its restart), exports that don't belong to an aircraft, monitors left of or above the main screen (one-click "displays table" fix), and exports overlapping the main view.
+
+- Manages your configs
+  Lists every monitor config in the DCS install folder and Saved Games, highlights the active one, and lets you open, rename, delete or activate them.
+
+
+BACKUPS
+
+- DCS backups
+  One zip with options.lua and all your MonitorSetup files, from both the DCS install folder and Saved Games. Choose what goes in; restore puts every file back where it came from. Before anything is overwritten, the tool makes a backup first.
+
+- Windows monitor settings
+  Saves where your screens sit in Windows Display Settings (position, and optionally resolution, refresh rate and orientation) and restores them, with the Windows-style 15 second "Keep / Revert" safety question.
+
+
+REPLACING A MONITOR
+
+The Monitor Swap tab walks you through it:
+1. Back up everything (DCS configs and Windows monitor arrangement) before you unplug anything.
+2. Swap the monitor and restore the Windows arrangement; old and new monitors are matched automatically.
+3. "Migrate to new monitor layout" moves every export to the same spot on the monitor it was on.
+4. Fine-tune, save, activate, fly.
+
+
+INSTALLATION
+
+1. Unzip and put "DCS Monitor Tool.exe" anywhere, for example C:\Tools
+2. Double-click it. On first start it fills in the standard DCS folders and checks them; change them on the Settings tab if needed.
+
+Read "README - DCS Monitor Tool.txt" for the full guide.
+
+
+VIRUS SCANNER WARNING (FALSE POSITIVE)
+
+The tool is a Python program packed into one .exe. Some virus scanners flag this kind of file even though it is safe. If yours blocks or removes it: restore it from quarantine and add DCS Monitor Tool.exe to the exclusions (whitelist). Windows SmartScreen may also say "Windows protected your PC": click "More info" and "Run anyway".
+
+
+GOOD TO KNOW
+
+- Close DCS before activating or restoring a config.
+- Run DCS with Full Screen off for multi-monitor setups.
+- Saving into C:\Program Files needs administrator rights (the tool offers "Run as administrator"). Saved Games\DCS\Config\MonitorSetup works without and survives DCS updates.
+
+
+CREDITS
+
+The per-aircraft export list is based on jonsky7's "Multi monitor MFCD display export set-up guide" on the ED forums, the developers' own documentation (for example the Heatblur F-4E manual) and the modules' own scripts.
+
+DCS World is a product of Eagle Dynamics. This tool is not made by or affiliated with Eagle Dynamics or Thrustmaster.
