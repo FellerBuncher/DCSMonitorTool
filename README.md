@@ -94,3 +94,7 @@ The tool opens centred on the Windows main display and stays on top of other win
 | `icon.ico` | .exe and window icon (16–256 px), made from `logo\logo_icon_1024.png` |
 | `logo\make_logos.py` | Generates the cartoon logos as SVG: `logo_tool` (with name), `logo_icon` (no text, for the icon), `logo_discord` (server icon) |
 | `logo\render.ps1` | Renders the SVGs to PNG with Edge (`-Scale 2` for 1024 px) |
+
+## License
+
+[MIT](LICENSE). DCS World is a product of Eagle Dynamics; this tool is not made by or affiliated with Eagle Dynamics or Thrustmaster.
