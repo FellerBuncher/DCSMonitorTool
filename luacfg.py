@@ -59,6 +59,9 @@ MODULE_GROUPS = [
     ("F-4E Phantom II", ["F-4E-45MC"],
      ["F4E_Dscg_Pilot", "F4E_Dscg_Wso", "F4E_HeadUpDisplay", "F4E_Rwr", "F4E_Dscg_Tv"], {}),
     ("F-5E Tiger II", ["F-5E-3", "F-5E-3_FC"], ["RIGHT_MFCD"], {}),
+    # Unit name from CoreMods\aircraft\F-104\F-104G.lua. Export names are not known yet: the scan
+    # adds any it finds in Mods\aircraft once the flyable module is installed.
+    ("F-104G Starfighter", ["F-104G"], [], {}),
     ("F-14 Tomcat (all variants)", ["F-14A-95-GR", "F-14A-135-GR-Early", "F-14A-135-GR", "F-14B", "F-14BU"],
      ["F14_VDI", "F14_HSD", "F14_DDD", "F14_TID", "F14_ECMD", "F14_CDNU", "F14_ALE47",
       "F14_UHF_ARC159", "F14_VHF_ARC182", "F14_JESTER_MENU"], {}),
