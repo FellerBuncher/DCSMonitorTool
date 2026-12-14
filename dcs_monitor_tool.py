@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import luacfg      # noqa: E402
 import windisplay  # noqa: E402
 import dcsscan     # noqa: E402
+import updater     # noqa: E402
 import threading   # noqa: E402
 
 APP_NAME = "DCS Monitor Tool"
@@ -1203,7 +1204,21 @@ class SettingsTab(ttk.Frame):
         ttk.Label(self, text="Note: DCS also reads MonitorSetup files from Saved Games\\DCS\\Config\\MonitorSetup. "
                              "Files there survive DCS updates/repairs and need no administrator rights.",
                   foreground="#555").grid(row=r + 2, column=0, columnspan=4, sticky="w", pady=(10, 0))
+        upd = ttk.Frame(self)
+        upd.grid(row=r + 3, column=0, columnspan=4, sticky="w", pady=(18, 0))
+        self.check_updates = tk.BooleanVar(value=s["check_updates"] is not False)
+        ttk.Checkbutton(upd, text="Look for a new version on GitHub when the tool starts",
+                        variable=self.check_updates, command=self.toggle_updates).pack(side="left")
+        ttk.Button(upd, text="Check for updates now",
+                   command=lambda: app.check_for_updates(manual=True, parent=self)).pack(side="left", padx=10)
+        ttk.Label(upd, text=f"Version {updater.VERSION}", foreground="#555").pack(side="left")
         self.recheck()
+
+    def toggle_updates(self):
+        s = self.app.settings
+        s["check_updates"] = self.check_updates.get()
+        if s.exists:                       # on first start this is saved by the Save button
+            s.save()
 
     COLORS = {"ok": "#1a7f37", "warn": "#b35900", "bad": "#c62828"}
 
@@ -3617,8 +3632,80 @@ class App:
         self.nb.add(self.swap_tab, text="Monitor Swap")
         self.nb.add(self.settings_tab, text="Settings")
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
+        self._updating = False
+        if getattr(sys, "frozen", False):
+            self._remove_old_version()
         if not self.settings.exists:
             self.root.after(200, lambda: FirstRunDialog(self))
+        elif getattr(sys, "frozen", False) and self.settings["check_updates"] is not False:
+            self.root.after(1500, self.check_for_updates)
+
+    # ---- self-update ------------------------------------------------------
+    def _remove_old_version(self, tries=10):
+        if not updater.cleanup(sys.executable) and tries:     # the old program may still be closing
+            self.root.after(1000, lambda: self._remove_old_version(tries - 1))
+
+    def _in_background(self, work, done):
+        """Run work() in a thread, then done(result, error) back on the Tk thread."""
+        out = []
+
+        def run():
+            try:
+                out.append((work(), None))
+            except Exception as e:
+                out.append((None, e))
+
+        def poll():
+            if out:
+                done(*out[0])
+            else:
+                self.root.after(150, poll)
+        threading.Thread(target=run, daemon=True).start()
+        poll()
+
+    def check_for_updates(self, manual=False, parent=None):
+        """Offer a newer GitHub release. Silent at startup unless there is one."""
+        if self._updating:
+            return
+        self._updating = True
+        parent = parent or self.root
+
+        def done(info, error):
+            self._updating = False
+            if error:
+                if manual:
+                    messagebox.showwarning(APP_NAME, f"Could not check for updates:\n{error}", parent=parent)
+            elif info:
+                self._offer_update(info, parent)
+            elif manual:
+                messagebox.showinfo(APP_NAME, f"You have the latest version ({updater.VERSION}).", parent=parent)
+        self._in_background(updater.check, done)
+
+    def _offer_update(self, info, parent):
+        head = f"Version {info['version']} is available (you have {updater.VERSION}).\n\n"
+        if not getattr(sys, "frozen", False):
+            if messagebox.askyesno(APP_NAME, head + "You are running from source. Open the download page?",
+                                   parent=parent):
+                os.startfile(updater.PAGE_URL)
+            return
+        if not messagebox.askyesno(APP_NAME, head + "Download it and restart now?", parent=parent):
+            return
+        if not self.editor_tab._confirm_discard():
+            return
+        self._updating = True
+        self.root.title(f"{APP_NAME} - downloading version {info['version']}...")
+
+        def done(_, error):
+            self._updating = False
+            self.root.title(APP_NAME)
+            if error:
+                if messagebox.askyesno(APP_NAME, f"The update could not be installed:\n{error}\n\n"
+                                                 "Open the download page instead?", parent=self.root):
+                    os.startfile(updater.PAGE_URL)
+                return
+            updater.restart(sys.executable)
+            self.root.destroy()
+        self._in_background(lambda: updater.install(info, sys.executable), done)
 
     def _build_header(self):
         """Logo in the top-left corner and 'Always on top' top-right: the same on every tab."""
@@ -3686,5 +3773,24 @@ class App:
         self.root.mainloop()
 
 
+def selftest(out):
+    """Used to check a freshly built .exe: build the window, ask GitHub, write the result, exit."""
+    result = {"version": updater.VERSION}
+    try:
+        app = App()
+        app.root.update()
+        result["window"] = True
+        result["sha256"] = updater.hashlib.sha256(b"ok").hexdigest()[:8]
+        result["update"] = updater.check()
+        app.root.destroy()
+    except Exception as e:
+        result["error"] = repr(e)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(result, f)
+
+
 if __name__ == "__main__":
-    App().run()
+    if len(sys.argv) == 3 and sys.argv[1] == "--selftest":
+        selftest(sys.argv[2])
+    else:
+        App().run()

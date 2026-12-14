@@ -53,9 +53,10 @@ What it does:
     The tool is a Python program packed into one .exe file. Virus scanners
     (Windows Defender, Norton, Avast, ...) sometimes flag this kind of file
     as suspicious, even though it is safe. This is a known "false positive".
-    The program does not connect to the internet. It only reads and writes
-    your DCS monitor files, its own settings and backups, and the Windows
-    monitor arrangement.
+    The program only reads and writes your DCS monitor files, its own
+    settings and backups, and the Windows monitor arrangement. The one
+    internet connection it makes is to GitHub, to look for a new version
+    (see UPDATES below).
 
     If your virus scanner blocks, quarantines or deletes the .exe:
       1. Restore it from quarantine
@@ -67,6 +68,15 @@ What it does:
          exclusion > File, and pick "DCS Monitor Tool.exe").
       Other virus scanners have a similar "exclusion", "exception" or
       "allow list" setting.
+
+  UPDATES
+    When it starts, the tool asks GitHub whether there is a newer version.
+    If there is, it asks you first; on "Yes" it downloads the new .exe,
+    checks it, replaces itself and restarts. Your settings and backups stay.
+    Nothing about you or your PC is sent beyond a normal download request.
+    Turn the check off on the Settings tab, or check by hand there with
+    "Check for updates now". Updating needs a folder you can write to; in
+    C:\Program Files run the tool as administrator or download by hand.
 
   WINDOWS SMARTSCREEN
     Windows may show "Windows protected your PC" because the program is not

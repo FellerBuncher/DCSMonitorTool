@@ -20,6 +20,10 @@ A small Windows tool for DCS World multi-monitor setups. It lets you:
 
 **Download:** get the zip from the [latest release](https://github.com/FellerBuncher/DCSMonitorTool/releases/latest).
 
+**Updates:** the `.exe` checks that release page when it starts and, after asking, replaces itself and restarts.
+To publish an update: raise `VERSION` in `updater.py` and the numbers in `version_info.txt`, run `build_exe.bat`,
+and create a release tagged `v<version>` with `dist\DCS-Monitor-Tool.exe` and the zip attached.
+
 Tabs: **DCS backups · Config editor · Windows displays · Monitor Swap · Settings**.
 
 **Distribution:** a single `DCS Monitor Tool.exe` (no Python needed), shipped in `DCS Monitor Tool.zip` together with the end-user guide `README - DCS Monitor Tool.txt`.
@@ -88,6 +92,8 @@ The tool opens centred on the Windows main display and stays on top of other win
 | File | Purpose |
 |---|---|
 | `dcs_monitor_tool.py` | The GUI |
+| `updater.py` | Version number and self-update from the GitHub releases |
+| `DCSMonitorTool.spec` | PyInstaller recipe; leaves out what the tool never uses to keep the `.exe` small |
 | `luacfg.py` | Reads and writes MonitorSetup Lua files, including `reconfigure_for_unit` |
 | `dcsscan.py` | Reads every `try_find_assigned_viewport("…")` and `make_flyable("…")` from `<DCS>\Mods\aircraft\*` (install + Saved Games); results cached in `%APPDATA%\DCSMonitorTool\scanned_exports.json` and merged into the catalog by `luacfg.apply_scan` |
 | `windisplay.py` | Reads and applies the Windows display layout through the Win32 API |

@@ -3,7 +3,7 @@ DCS Monitor Tool - place your MFD, TEDAC and other display exports visually
 
 DCS Monitor Tool is a tool for display exports. Put your MFDs, TEDAC, ABRIS, Shkval, TID, RWR and other exportable screens on your extra monitors by dragging boxes instead of typing coordinates in a MonitorSetup .lua. It also backs up your configs, saves your Windows monitor settings, and helps you through a monitor replacement.
 
-One single .exe, nothing to install, no Python needed. It does not connect to the internet.
+One single .exe, nothing to install, no Python needed. It updates itself from GitHub (it asks first, and you can turn the check off).
 
 
 EXPORTS - THE MAIN JOB

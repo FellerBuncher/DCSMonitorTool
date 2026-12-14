@@ -39,7 +39,7 @@ The Monitor Swap tab walks you through it: back up first, swap, restore the Wind
 Download
 [link to the User Files page]
 
-It is a single .exe: no installer, no Python, no internet connection. A full user guide is in the zip.
+It is a single .exe: no installer and no Python. It can update itself from GitHub (it asks first). A full user guide is in the zip.
 
 About the virus scanner
 The tool is a Python program packed into one .exe, and some virus scanners flag those as a false positive. If yours does, restore it from quarantine and add it to the exclusions. Windows SmartScreen may show "Windows protected your PC" the first time: "More info" -> "Run anyway".
