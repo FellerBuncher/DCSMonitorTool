@@ -4,8 +4,7 @@ Target location: `F:\@Claude\Game-PC\DCSMonitorTool` (any folder works; scripts 
 
 ## Just use it (no Python)
 
-`dist\DCS Monitor Tool.exe` is the ready build; `dist\DCS Monitor Tool.zip` is the release package (exe + end-user
-readme). Copy the exe anywhere and run it. On first start it creates `%APPDATA%\DCSMonitorTool\settings.json`
+`dist\DCS-Monitor-Tool.exe` is the ready build, the same file that is attached to each GitHub release. Copy the exe anywhere and run it. On first start it creates `%APPDATA%\DCSMonitorTool\settings.json`
 with the standard DCS paths; check them on the **Settings** tab (each path shows ✓ / ✗).
 
 The old PC's `settings.json` was **not** exported: it pointed at test folders under the old account's Downloads.
@@ -31,7 +30,7 @@ python -m pip install pyinstaller pillow
 .\build_exe.bat
 ```
 
-Writes `dist\DCS Monitor Tool.exe` and `dist\DCS Monitor Tool.zip`. The `build\` folder (PyInstaller temp files) was
+Writes `dist\DCS-Monitor-Tool.exe`. The `build\` folder (PyInstaller temp files) was
 not exported; it is recreated by the build. Version number: `version_info.txt`.
 
 ## Other folders

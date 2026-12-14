@@ -18,16 +18,17 @@ A small Windows tool for DCS World multi-monitor setups. It lets you:
 
    Drag the boxes onto your monitors, and use checkboxes to choose which exports each module gets.
 
-**Download:** get the zip from the [latest release](https://github.com/FellerBuncher/DCSMonitorTool/releases/latest).
+**Download:** get `DCS-Monitor-Tool.exe` from the [latest release](https://github.com/FellerBuncher/DCSMonitorTool/releases/latest).
+How to install and use it: [user guide](<README - DCS Monitor Tool.txt>).
 
 **Updates:** the `.exe` checks that release page when it starts and, after asking, replaces itself and restarts.
 To publish an update: raise `VERSION` in `updater.py` and the numbers in `version_info.txt`, run `build_exe.bat`,
-and create a release tagged `v<version>` with `dist\DCS-Monitor-Tool.exe` and the zip attached.
+and create a release tagged `v<version>` with `dist\DCS-Monitor-Tool.exe` attached.
 
 Tabs: **DCS backups · Config editor · Windows displays · Monitor Swap · Settings**.
 
-**Distribution:** a single `DCS Monitor Tool.exe` (no Python needed), shipped in `DCS Monitor Tool.zip` together with the end-user guide `README - DCS Monitor Tool.txt`.
-To build it, run `build_exe.bat`, which needs `pip install pyinstaller`. It writes both files to `dist\`.
+**Distribution:** a single `DCS-Monitor-Tool.exe` (no Python needed), attached to each GitHub release.
+To build it, run `build_exe.bat`, which needs `pip install pyinstaller`. It writes the `.exe` to `dist\`.
 
 You can also run it from source with Python 3.9+, using `Start DCS Monitor Tool.bat` or `pythonw dcs_monitor_tool.py`.
 

@@ -1,4 +1,4 @@
-# PyInstaller recipe for "DCS Monitor Tool.exe" (used by build_exe.bat).
+# PyInstaller recipe for "DCS-Monitor-Tool.exe" (used by build_exe.bat).
 # Everything the tool never uses is left out to keep the download small.
 import glob
 
@@ -25,7 +25,7 @@ a.datas = [d for d in a.datas if not unused(d)]
 
 exe = EXE(
     PYZ(a.pure), a.scripts, a.binaries, a.datas, [],
-    name="DCS Monitor Tool",
+    name="DCS-Monitor-Tool",   # the self-update looks for this file name in a release
     icon="icon.ico",
     version="version_info.txt",
     console=False,

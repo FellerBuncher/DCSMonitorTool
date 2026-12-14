@@ -53,15 +53,15 @@ The Monitor Swap tab walks you through it:
 
 INSTALLATION
 
-1. Unzip and put "DCS Monitor Tool.exe" anywhere, for example C:\Tools
+1. Put "DCS-Monitor-Tool.exe" anywhere, for example C:\Tools
 2. Double-click it. On first start it fills in the standard DCS folders and checks them; change them on the Settings tab if needed.
 
-Read "README - DCS Monitor Tool.txt" for the full guide.
+Full user guide: https://github.com/FellerBuncher/DCSMonitorTool#readme
 
 
 VIRUS SCANNER WARNING (FALSE POSITIVE)
 
-The tool is a Python program packed into one .exe. Some virus scanners flag this kind of file even though it is safe. If yours blocks or removes it: restore it from quarantine and add DCS Monitor Tool.exe to the exclusions (whitelist). Windows SmartScreen may also say "Windows protected your PC": click "More info" and "Run anyway".
+The tool is a Python program packed into one .exe. Some virus scanners flag this kind of file even though it is safe. If yours blocks or removes it: restore it from quarantine and add DCS-Monitor-Tool.exe to the exclusions (whitelist). Windows SmartScreen may also say "Windows protected your PC": click "More info" and "Run anyway".
 
 
 GOOD TO KNOW

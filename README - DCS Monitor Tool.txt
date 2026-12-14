@@ -42,9 +42,9 @@ What it does:
   Requirements: Windows 10 or 11 and DCS World. Nothing else; Python is NOT
   needed.
 
-  1. Unzip the download and put "DCS Monitor Tool.exe" in any folder, for
+  1. Put the downloaded "DCS-Monitor-Tool.exe" in any folder, for
      example C:\Tools
-  2. Double-click "DCS Monitor Tool.exe". That's all. Nothing is installed.
+  2. Double-click "DCS-Monitor-Tool.exe". That's all. Nothing is installed.
 
   It takes a few seconds to start, because the program unpacks itself to a
   temporary folder each time.
@@ -65,7 +65,7 @@ What it does:
       2. Add it to the exclusions (whitelist) so it is not removed again
          (Windows Defender: Windows Security > Virus & threat protection >
          Manage settings > Exclusions > Add or remove exclusions > Add an
-         exclusion > File, and pick "DCS Monitor Tool.exe").
+         exclusion > File, and pick "DCS-Monitor-Tool.exe").
       Other virus scanners have a similar "exclusion", "exception" or
       "allow list" setting.
 
@@ -456,7 +456,7 @@ What it does:
 
   The program disappeared, won't start, or "contains a virus"
     That's the virus scanner false positive described in chapter 1. Restore
-    "DCS Monitor Tool.exe" from quarantine and add it to the exclusions
+    "DCS-Monitor-Tool.exe" from quarantine and add it to the exclusions
     (whitelist) of your virus scanner.
 
 
@@ -464,13 +464,13 @@ What it does:
  10. WHERE THE TOOL KEEPS ITS FILES / UNINSTALLING
 -------------------------------------------------------------------------------
 
-  Program            wherever you put "DCS Monitor Tool.exe"
+  Program            wherever you put "DCS-Monitor-Tool.exe"
   Tool settings      C:\Users\<you>\AppData\Roaming\DCSMonitorTool\
                      (or wherever you moved settings.json to)
   Backups            Documents\DCS Monitor Backups (or the folder you chose)
 
   The tool does not install anything. To remove it:
-    1. Delete "DCS Monitor Tool.exe".
+    1. Delete "DCS-Monitor-Tool.exe".
     2. Delete C:\Users\<you>\AppData\Roaming\DCSMonitorTool
        (type %APPDATA% in the Explorer address bar to get there).
     3. Keep or delete the backup folder; your choice.
